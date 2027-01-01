@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A gift for you</title>
+<meta name="claude:search" content="A playful New Year gift page. The first screen is a giant present with a name box; the right name opens it. Inside, taps light geometric fireworks that reveal short wishes, a boombox links to a Spotify playlist, a cake topped with olives links to its recipe, and a fortune cookie opens to a random quote. Bold flat shapes in bright colours. Also a digital greeting card or e-card.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17122b;--blue:#3538f0;--red:#ff5533;--lilac:#cdbcff;--yellow:#ffd02e;--pink:#ffb3d4;--g:max(20px,6vw)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--blue);color:var(--ink);font:400 18px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body.shut{overflow:hidden}
+h1,h2{font-family:Unbounded,Figtree,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5.6vw,66px)}h2{font-size:clamp(28px,4.2vw,46px)}
+p{margin:0}svg{display:block;overflow:visible}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="shut">
+
+<style>
+#gate{position:fixed;inset:0;z-index:5;overflow:hidden auto;display:flex;flex-direction:column;align-items:center}
+#bg{position:fixed;inset:0;background:var(--lilac)}
+#gate>*:not(#bg){position:relative}
+#gate h1{padding:clamp(28px,7vh,72px) 20px clamp(20px,4vh,40px);text-align:center;font-size:clamp(26px,4.6vw,52px);max-width:15em}
+#top{width:min(660px,94vw);z-index:1}#top svg{width:min(290px,56%);margin:0 auto -4px}
+#lid{height:clamp(44px,8vh,68px);border-radius:16px;background:linear-gradient(90deg,transparent calc(50% - 38px),var(--yellow) 0 calc(50% + 38px),transparent 0),#ff7a5c}
+#front{width:min(600px,86vw);flex:1 0 auto;display:flex;flex-direction:column;align-items:center;padding:clamp(18px,3.5vh,34px) 14px 28px;background:linear-gradient(90deg,transparent calc(50% - 38px),#f2bd12 0 calc(50% + 38px),transparent 0),var(--red)}
+#tag{width:min(430px,100%);margin-block:auto;padding:16px 16px 12px;background:#fff;border-radius:28px;text-align:center}
+#who{width:100%;height:56px;padding:0 20px;border:0;border-radius:16px;background:#efeaff;color:var(--ink);font:600 19px Figtree,system-ui,sans-serif;text-align:center}
+#who::placeholder{color:#6c6780;font-weight:400}#who:focus{outline:3px solid var(--blue);outline-offset:0}
+#tag .btn{width:100%;margin-top:10px;border-radius:16px;background:var(--blue)}
+#say{margin-top:8px;min-height:1.5em;font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.no #front{animation:no .45s}@keyframes no{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.open #top{animation:lift .95s .25s cubic-bezier(.6,-.3,.7,.4) forwards}@keyframes lift{to{transform:translateY(-110vh) rotate(-24deg)}}
+.open #front{animation:drop .8s .5s cubic-bezier(.6,0,.8,.3) forwards}@keyframes drop{to{transform:translateY(110vh)}}
+.open #bg,.open h1{animation:fade .4s .75s forwards}@keyframes fade{to{opacity:0}}
+</style>
+<main id="gate">
+  <div id="bg"></div>
+  <h1>Who is this for?</h1>
+  <div id="top" aria-hidden="true">
+    <svg viewBox="0 0 300 112">
+      <path d="M150 112C128 20 26-16 14 42 6 88 84 112 150 112Z" fill="#ffd02e"/><path d="M150 112C172 20 274-16 286 42 294 88 216 112 150 112Z" fill="#ffd02e"/>
+      <path d="M140 102C116 48 52 24 44 52 38 80 96 98 140 102Z" fill="#3538f0"/><path d="M160 102C184 48 248 24 256 52 262 80 204 98 160 102Z" fill="#3538f0"/>
+      <circle cx="150" cy="88" r="25" fill="#ffb3d4"/>
+    </svg>
+    <div id="lid"></div>
+  </div>
+  <div id="front">
+    <form id="tag" autocomplete="off">
+      <label class="sr" for="who">Your name</label>
+      <input id="who" type="text" placeholder="Your name" autocapitalize="words" spellcheck="false" aria-describedby="say">
+      <button class="btn">Open</button>
+      <p id="say" role="status"></p>
+    </form>
+  </div>
+</main>
+
+<div id="gift" hidden>
+<style>
+#sky{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:var(--blue);color:#fff;padding:0 var(--g) clamp(28px,6vh,56px);cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#fw{position:absolute;inset:0;width:100%;height:100%}
+#fw>g{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.2,1.5,.4,1) backwards}@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+#sky>*:not(svg){position:relative}#sky .btn{background:#fff;color:var(--ink)}#sky :focus-visible{outline-color:#fff}
+#foot{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;margin-top:18px}
+#wish{flex:1 1 290px;min-height:2.6em;font-size:clamp(20px,2.4vw,25px);line-height:1.3;max-width:26em}
+#wish.in{animation:up .45s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+</style>
+<section id="sky">
+  <svg id="fw" aria-hidden="true"></svg>
+  <h1 id="hi" tabindex="-1" style="outline:0">Happy New Year<br>Dr.&nbsp;Olumi!</h1>
+  <div id="foot">
+    <p id="wish" aria-live="polite">Tap for a wish.</p>
+    <button class="btn" id="light">Make a wish</button>
+  </div>
+</section>
+
+<style>
+.duo{padding:clamp(64px,10vw,130px) var(--g)}
+.duo>div{max-width:1080px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:44px 72px;align-items:center}
+.duo h2{font-size:clamp(21px,2.5vw,30px);line-height:1.3;margin-bottom:26px;text-wrap:pretty}
+.pic{display:block;width:100%;max-width:500px;margin:auto;border-radius:30px}.pic svg{width:100%}
+.jam{animation:jam .9s ease-in-out infinite alternate}@keyframes jam{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(12px) rotate(1.5deg)}}
+.jam{transform-box:fill-box;transform-origin:50% 100%}
+.thump{transform-box:fill-box;transform-origin:center;animation:thump .45s ease-in-out infinite alternate}@keyframes thump{to{transform:scale(1.1)}}
+.eq rect{transform-box:fill-box;transform-origin:50% 100%;animation:eq .6s ease-in-out infinite alternate}@keyframes eq{from{transform:scaleY(.3)}}
+@media(min-width:760px){#bake .pic{order:2}}
+</style>
+<section id="mix" class="duo" style="background:var(--yellow)"><div>
+  <a class="pic song" aria-label="Play the playlist on Spotify">
+    <svg viewBox="0 0 540 440" aria-hidden="true">
+      <path d="M180 320V404M360 320V404" stroke="#17122b" stroke-width="14"/>
+      <path d="M124 426C124 396 150 388 190 388V426ZM416 426C416 396 390 388 350 388V426Z" fill="#ff5533"/>
+      <g class="jam">
+        <path d="M120 110V60Q120 30 150 30H390Q420 30 420 60V110" fill="none" stroke="#17122b" stroke-width="18"/>
+        <path d="M456 92L500 6" stroke="#17122b" stroke-width="7" stroke-linecap="round"/><circle cx="500" cy="8" r="13" fill="#ff5533"/>
+        <rect x="10" y="88" width="520" height="250" rx="44" fill="#3538f0"/>
+        <rect x="214" y="110" width="30" height="16" rx="8" fill="#ffb3d4"/><rect x="255" y="110" width="30" height="16" rx="8" fill="#ffd02e"/><rect x="296" y="110" width="30" height="16" rx="8" fill="#ff5533"/>
+        <circle cx="116" cy="213" r="92" fill="#17122b"/><circle cx="424" cy="213" r="92" fill="#17122b"/>
+        <g class="thump" fill="#ffb3d4"><circle cx="116" cy="213" r="7"/><circle cx="136.0" cy="213.0" r="7"/><circle cx="126.0" cy="230.3" r="7"/><circle cx="106.0" cy="230.3" r="7"/><circle cx="96.0" cy="213.0" r="7"/><circle cx="106.0" cy="195.7" r="7"/><circle cx="126.0" cy="195.7" r="7"/><circle cx="155.0" cy="213.0" r="7"/><circle cx="149.8" cy="232.5" r="7"/><circle cx="135.5" cy="246.8" r="7"/><circle cx="116.0" cy="252.0" r="7"/><circle cx="96.5" cy="246.8" r="7"/><circle cx="82.2" cy="232.5" r="7"/><circle cx="77.0" cy="213.0" r="7"/><circle cx="82.2" cy="193.5" r="7"/><circle cx="96.5" cy="179.2" r="7"/><circle cx="116.0" cy="174.0" r="7"/><circle cx="135.5" cy="179.2" r="7"/><circle cx="149.8" cy="193.5" r="7"/><circle cx="174.0" cy="213.0" r="7"/><circle cx="170.5" cy="232.8" r="7"/><circle cx="160.4" cy="250.3" r="7"/><circle cx="145.0" cy="263.2" r="7"/><circle cx="126.1" cy="270.1" r="7"/><circle cx="105.9" cy="270.1" r="7"/><circle cx="87.0" cy="263.2" r="7"/><circle cx="71.6" cy="250.3" r="7"/><circle cx="61.5" cy="232.8" r="7"/><circle cx="58.0" cy="213.0" r="7"/><circle cx="61.5" cy="193.2" r="7"/><circle cx="71.6" cy="175.7" r="7"/><circle cx="87.0" cy="162.8" r="7"/><circle cx="105.9" cy="155.9" r="7"/><circle cx="126.1" cy="155.9" r="7"/><circle cx="145.0" cy="162.8" r="7"/><circle cx="160.4" cy="175.7" r="7"/><circle cx="170.5" cy="193.2" r="7"/></g><g class="thump" fill="#ffb3d4"><circle cx="424" cy="213" r="7"/><circle cx="444.0" cy="213.0" r="7"/><circle cx="434.0" cy="230.3" r="7"/><circle cx="414.0" cy="230.3" r="7"/><circle cx="404.0" cy="213.0" r="7"/><circle cx="414.0" cy="195.7" r="7"/><circle cx="434.0" cy="195.7" r="7"/><circle cx="463.0" cy="213.0" r="7"/><circle cx="457.8" cy="232.5" r="7"/><circle cx="443.5" cy="246.8" r="7"/><circle cx="424.0" cy="252.0" r="7"/><circle cx="404.5" cy="246.8" r="7"/><circle cx="390.2" cy="232.5" r="7"/><circle cx="385.0" cy="213.0" r="7"/><circle cx="390.2" cy="193.5" r="7"/><circle cx="404.5" cy="179.2" r="7"/><circle cx="424.0" cy="174.0" r="7"/><circle cx="443.5" cy="179.2" r="7"/><circle cx="457.8" cy="193.5" r="7"/><circle cx="482.0" cy="213.0" r="7"/><circle cx="478.5" cy="232.8" r="7"/><circle cx="468.4" cy="250.3" r="7"/><circle cx="453.0" cy="263.2" r="7"/><circle cx="434.1" cy="270.1" r="7"/><circle cx="413.9" cy="270.1" r="7"/><circle cx="395.0" cy="263.2" r="7"/><circle cx="379.6" cy="250.3" r="7"/><circle cx="369.5" cy="232.8" r="7"/><circle cx="366.0" cy="213.0" r="7"/><circle cx="369.5" cy="193.2" r="7"/><circle cx="379.6" cy="175.7" r="7"/><circle cx="395.0" cy="162.8" r="7"/><circle cx="413.9" cy="155.9" r="7"/><circle cx="434.1" cy="155.9" r="7"/><circle cx="453.0" cy="162.8" r="7"/><circle cx="468.4" cy="175.7" r="7"/><circle cx="478.5" cy="193.2" r="7"/></g>
+        <rect x="214" y="142" width="112" height="70" rx="14" fill="#fff"/>
+        <text x="270" y="186" text-anchor="middle" font-family="Unbounded,Figtree,system-ui,sans-serif" font-weight="600" font-size="26" fill="#17122b">epic!</text>
+        <rect x="214" y="226" width="112" height="86" rx="14" fill="#17122b"/><g class="eq" id="eq"></g>
+      </g>
+    </svg>
+  </a>
+  <div>
+    <h2>A playlist!! I'm excited for Spotify Wrapped season already!</h2>
+    <a class="btn song">Listen</a>
+  </div>
+</div></section>
+
+<section id="bake" class="duo" style="background:var(--pink)"><div>
+  <a class="pic cake" aria-label="Open the chocolate olive oil cake recipe">
+    <svg viewBox="0 0 460 430" aria-hidden="true">
+      <path d="M190 384H270L292 430H168Z" fill="#3538f0"/><rect x="10" y="366" width="440" height="26" rx="13" fill="#3538f0"/>
+      <g class="jam" style="animation-duration:1.5s">
+        <rect x="46" y="236" width="368" height="130" rx="26" fill="#5b2a1c"/><rect x="46" y="294" width="368" height="22" fill="#ffe9c9"/>
+        <rect x="100" y="106" width="260" height="140" rx="26" fill="#7d3d27"/>
+        <path d="M126 106H334Q360 106 360 132V176A14 14 0 0 1 332 176V160A13 13 0 0 0 306 160V166A13 13 0 0 1 280 166V146H178V190A14 14 0 0 1 150 190V158A12 12 0 0 0 126 158A13 13 0 0 1 100 158V132Q100 106 126 106Z" fill="#dbe04a"/>
+        <path d="M104 72H356" stroke="#17122b" stroke-width="7" stroke-linecap="round" transform="rotate(-14 230 72)"/>
+        <g transform="rotate(-14 230 72)"><ellipse cx="158" cy="72" rx="36" ry="30" fill="#8db600"/><ellipse cx="230" cy="72" rx="36" ry="30" fill="#a8cf1c"/><ellipse cx="302" cy="72" rx="36" ry="30" fill="#8db600"/><path d="M186 53A36 30 0 0 1 186 91 24 24 0 0 1 186 53ZM258 53A36 30 0 0 1 258 91 24 24 0 0 1 258 53ZM330 53A36 30 0 0 1 330 91 24 24 0 0 1 330 53Z" fill="#ff5533"/></g>
+      </g>
+    </svg>
+  </a>
+  <div>
+    <h2>A NYT Recipe, just because you showed me one once, this recipe is like the only one I've actually used, but I think it is super aight!</h2>
+    <a class="btn cake">Bake it</a>
+  </div>
+</div></section>
+
+<style>
+#luck{background:var(--lilac);padding:clamp(64px,10vw,130px) 16px 36px;text-align:center;overflow:hidden}
+#cookie{display:block;width:min(430px,88vw);margin:36px auto 0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:60px}
+#cookie>svg{width:100%;position:relative;z-index:1;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+#cookie:hover #a{transform:translateY(-5px) rotate(-2deg)}
+#slip{display:grid;grid-template-rows:0fr;width:84%;margin:-34px auto;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1)}
+#slip>span{overflow:hidden;display:block;background:#fff}
+#slip b,#slip i{display:block;padding:0 22px;font-style:normal}
+#slip b{padding-top:60px;font:500 clamp(18px,3vw,23px)/1.35 Unbounded,Figtree,system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}#slip i{padding-top:12px;padding-bottom:62px;font-size:16px}
+.cracked #slip{grid-template-rows:1fr}.cracked #a{transform:rotate(-4deg)!important}
+#again{margin-top:56px;min-height:44px;background:none;border:0;font:600 16px Figtree,system-ui,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#more{margin-top:30px}
+</style>
+<section id="luck">
+  <h2 id="lt">Tap for a fortune</h2>
+  <button id="cookie" aria-label="Open the fortune cookie" aria-expanded="false">
+    <svg id="a" viewBox="0 0 430 190" aria-hidden="true">
+      <path d="M0 176C0 70 90 0 215 0S430 70 430 176L394 190 358 166 322 190 286 166 250 190 215 166 180 190 144 166 108 190 72 166 36 190Z" fill="#ff9d2e"/>
+      <path d="M44 112C62 66 104 38 150 28" fill="none" stroke="#ffc67a" stroke-width="14" stroke-linecap="round"/>
+    </svg>
+    <span id="slip" aria-live="polite"><span><b id="q"></b><i id="by"></i></span></span>
+    <svg viewBox="0 0 430 120" aria-hidden="true">
+      <path d="M0 10L36 24 72 0 108 24 144 0 180 24 215 0 250 24 286 0 322 24 358 0 394 24 430 10C424 78 352 120 300 112 262 106 244 84 215 84S168 106 130 112C78 120 6 78 0 10Z" fill="#f07f12"/>
+    </svg>
+  </button>
+  <button class="btn" id="more" hidden>Another</button><br>
+  <button id="again">Close the gift</button>
+</section>
+</div>
+
+<script>
+{
+// EDIT THESE: names that open the gift (lowercase, no periods), the links, the wishes and the fortunes
+const NAMES=['aria olumi','dr olumi','dr aria olumi'];
+const PLAYLIST='https://open.spotify.com/playlist/0ZaNpaY0eVRETeLs6BPK2U?si=db88fc845f044c14';
+const RECIPE='https://cooking.nytimes.com/recipes/1022773-chocolate-olive-oil-cake';
+const WISHES=[
+  'Good health.',
+  'Good news.',
+  'Long laughs.',
+  'Slow mornings.',
+  'Happy surprises.',
+  'Warmly, Anh'
+];
+const QUOTES=[
+  ['Hope is the thing with feathers that perches in the soul.','Emily Dickinson'],
+  ["Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?",'L. M. Montgomery, Anne of Green Gables'],
+  ["I'm not afraid of storms, for I'm learning how to sail my ship.",'Louisa May Alcott, Little Women'],
+  ['Nothing great was ever achieved without enthusiasm.','Ralph Waldo Emerson'],
+  ["Why, sometimes I've believed as many as six impossible things before breakfast.",'Lewis Carroll, Through the Looking-Glass'],
+  ['Only that day dawns to which we are awake.','Henry David Thoreau, Walden'],
+  ['We know what we are, but know not what we may be.','William Shakespeare, Hamlet'],
+  ['Afoot and light-hearted I take to the open road.','Walt Whitman'],
+  ['A thing of beauty is a joy for ever.','John Keats'],
+  ['We are all in the gutter, but some of us are looking at the stars.',"Oscar Wilde, Lady Windermere's Fan"]
+];
+
+const $=i=>document.getElementById(i), norm=s=>s.trim().toLowerCase().replace(/\./g,' ').replace(/\s+/g,' ').trim();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let busy=false, n=0, last=-1;
+const link=(c,u)=>document.querySelectorAll(c).forEach(a=>{a.href=u;a.target='_blank';a.rel='noopener'});
+link('.song',PLAYLIST);link('.cake',RECIPE);
+$('eq').innerHTML=[0,1,2,3,4].map(i=>`<rect x="${225+i*19}" y="${[256,240,248,238,260][i]}" width="13" height="${300-[256,240,248,238,260][i]}" rx="4" fill="${['#ff5533','#ffd02e','#ffb3d4','#ffd02e','#ff5533'][i]}" style="animation-delay:-${i*.23}s"/>`).join('');
+
+const C=['#ffd02e','#ff5533','#ffb3d4','#ffffff','#cdbcff'];
+const ring=(k,f)=>Array.from({length:k},(_,i)=>f(i,i*360/k)).join('');
+const SHAPES=[
+  (r,a,b)=>ring(10,(i,d)=>`<ellipse cx="0" cy="${-r*.68}" rx="${r*.14}" ry="${r*.32}" fill="${i%2?a:b}" transform="rotate(${d})"/>`),
+  (r,a,b)=>ring(14,(i,d)=>`<g transform="rotate(${d})"><rect x="${-r*.035}" y="${-r*(i%2?.72:.86)}" width="${r*.07}" height="${r*.5}" fill="${a}"/><circle cy="${-r*(i%2?.76:.91)}" r="${r*.085}" fill="${b}"/></g>`),
+  (r,a,b)=>ring(8,(i,d)=>`<path d="M0 ${-r}L${r*.21} ${-r*.42}H${-r*.21}Z" fill="${i%2?a:b}" transform="rotate(${d})"/>`),
+  (r,a,b)=>ring(12,(i,d)=>`<circle cy="${-r*.55}" r="${r*.1}" fill="${a}" transform="rotate(${d})"/><circle cy="${-r*.87}" r="${r*.13}" fill="${i%2?a:b}" transform="rotate(${d+15})"/>`)
+];
+let shape=0;
+function launch(x,y,big,wide){
+  const w=$('sky').clientWidth, top=$('hi').offsetTop, r=Math.min(w*.32,top*.45)*(big||.5+Math.random()*.4);
+  const fit=(v,a,b)=>Math.max(a,Math.min(b,v));
+  // Of a few spots near the tap, take the one farthest from the other fireworks
+  const old=[...$('fw').children].map(g=>g.firstChild.dataset);
+  let best,far=-1e9;
+  for(let i=0;i<(big?1:40);i++){
+    const j=i?w*(wide?1:.08):0, px=fit(x+(Math.random()-.5)*2*j,r*.75,w-r*.75), py=fit(y+(Math.random()-.5)*2*j,r+10,Math.max(r+10,top-r-12));
+    const s=Math.min(0,...old.map(o=>Math.hypot(px-o.x,py-o.y)-r-o.r));
+    if(s>far){far=s;best=[px,py]}
+  }
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g'), k=shape++, a=C[k%5], b=C[(k+2)%5];
+  g.innerHTML=`<g data-x="${best[0]}" data-y="${best[1]}" data-r="${r}" transform="translate(${best})">${SHAPES[k%4](r,a,b)}<circle r="${r*.28}" fill="${C[(k+3)%5]}"/></g>`;
+  $('fw').append(g);
+  while($('fw').children.length>6)$('fw').firstChild.remove();
+}
+function wish(x,y,wide){
+  launch(x,y,0,wide);
+  const p=$('wish');p.textContent=WISHES[n++%WISHES.length];
+  p.classList.remove('in');void p.offsetWidth;p.classList.add('in');
+  $('light').textContent='Another';
+}
+function show(){
+  document.body.classList.remove('shut');$('gift').hidden=false;
+  if(!$('fw').children.length){const w=$('sky').clientWidth;launch(w*.64,$('hi').offsetTop*.5,1)}
+}
+try{last=+(localStorage.getItem('fortune')??-1)}catch{}
+let t;
+function crack(){
+  // Close the cookie, swap in any fortune except the last one, open again
+  const was=$('luck').classList.contains('cracked');
+  $('luck').classList.remove('cracked');clearTimeout(t);
+  t=setTimeout(()=>{
+    let i;do i=Math.floor(Math.random()*QUOTES.length);while(i===last);
+    last=i;try{localStorage.setItem('fortune',i)}catch{}
+    $('q').textContent=QUOTES[i][0];$('by').textContent=QUOTES[i][1];
+    $('luck').classList.add('cracked');$('more').hidden=false;
+    $('cookie').setAttribute('aria-expanded','true');
+  },was&&!calm?420:0);
+}
+$('tag').addEventListener('submit',e=>{
+  e.preventDefault();if(busy)return;
+  const v=norm($('who').value);
+  if(NAMES.includes(v)){
+    busy=true;$('say').textContent='Welcome!';$('who').blur();scrollTo(0,0);show();
+    $('gate').classList.remove('no');$('gate').classList.add('open');
+    setTimeout(()=>{$('gate').hidden=true;busy=false;$('hi').focus({preventScroll:true})},calm?0:1350);
+    return;
+  }
+  $('say').textContent=!v?'Enter your name.':!v.includes(' ')?'Enter your full name.':'Not quite. Try again.';
+  $('gate').classList.remove('no');void $('gate').offsetWidth;$('gate').classList.add('no');
+});
+$('sky').addEventListener('click',e=>{
+  const b=$('sky').getBoundingClientRect();
+  if(e.target===$('light'))wish(b.width/2,$("hi").offsetTop/2,1);
+  else wish(e.clientX-b.left,e.clientY-b.top);
+});
+$('cookie').addEventListener('click',crack);$('more').addEventListener('click',crack);
+$('again').addEventListener('click',()=>{
+  n=0;clearTimeout(t);$('gate').hidden=false;$('gate').className='';
+  $('who').value='';$('say').textContent='';$('fw').replaceChildren();scrollTo(0,0);document.body.classList.add('shut');$('gift').hidden=true;
+  $('wish').textContent='Tap for a wish.';$('light').textContent='Make a wish';
+  $('luck').classList.remove('cracked');$('more').hidden=true;$('lt').textContent='Tap for a fortune';$('cookie').setAttribute('aria-expanded','false');
+});
+// Every load starts at the name page; only a half-typed name is kept
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({who:document.body.classList.contains('shut')?$('who').value:''}));
+const start=d=>{if(d?.who)$('who').value=d.who};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
